@@ -1,0 +1,42 @@
+<!-- Barra de navegación con estilo oscuro y color personalizado -->
+<nav class="navbar navbar-expand-lg navbar-dark" style="background-color: #8c0aef;">
+  
+  <!-- Contenedor fluido para que la barra se adapte al ancho de la pantalla -->
+  <div class="container-fluid">
+
+    <!-- Título o logo de la aplicación que redirige a la vista 'producto' -->
+    <a class="navbar-brand" routerLink="producto">Sistema de Inventarios</a>
+
+    <!-- Botón para colapsar el menú en pantallas pequeñas (modo responsive) -->
+    <button 
+      class="navbar-toggler" 
+      type="button" 
+      data-bs-toggle="collapse" 
+      data-bs-target="#navbarNav"
+      aria-controls="navbarNav" 
+      aria-expanded="false" 
+      aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    
+    <!-- Contenedor colapsable que contiene los enlaces del menú -->
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav">
+        
+        <!-- Enlace a la vista de productos (Inicio) -->
+        <li class="nav-item">
+          <a class="nav-link active" aria-current="page" routerLink="productos" routerLinkActive="active">Inicio</a>
+        </li>
+
+        <!-- Enlace a la vista para agregar un nuevo producto -->
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/agregar-producto" routerLinkActive="active">Agregar Producto</a>
+        </li>
+
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Punto de inserción de componentes según la ruta activa -->
+<router-outlet/>

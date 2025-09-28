@@ -1,0 +1,51 @@
+<!-- Contenedor principal con estilos oscuros y centrado -->
+<div class="container text-center bg-dark text-light p-4 rounded shadow">
+  
+  <!-- Título del sistema -->
+  <h3 class="mb-4">Sistema de Inventarios</h3>
+
+  <!-- Tabla con estilos oscuros, efecto hover y filas alineadas -->
+  <table class="table table-dark table-hover table-striped align-middle">
+    <thead>
+      <tr>
+        <!-- Encabezados de la tabla -->
+        <th scope="col">Id</th>
+        <th scope="col">Descripción Producto</th>
+        <th scope="col">Precio</th>
+        <th scope="col">Existencias</th>
+        <th scope="col" class="text-center">Acciones</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <!-- Condición: si no hay productos, muestra mensaje de advertencia -->
+      @if (productos?.length === 0) {
+        <tr>
+          <td colspan="4" class="text-center text-warning">
+            No hay productos disponibles
+          </td>
+        </tr>
+      } 
+      <!-- Si hay productos, recorre la lista y muestra cada uno -->
+      @else {
+        @for (producto of productos; track producto.idProducto) {
+          <tr>
+            <!-- Muestra los datos del producto -->
+            <th scope="row">{{ producto.idProducto }}</th>
+            <td>{{ producto.descripcion }}</td>
+            <td>{{ producto.precio | currency:'COP':'symbol':'1.0-0' }}</td>
+            <td>{{ producto.existencia }}</td>
+            
+            <!-- Botones de acción: editar y eliminar -->
+            <td class="text-center">
+              <button (click)="editarProducto(producto.idProducto)"
+                class="btn btn-warning btn-sm me-3">Editar</button>
+              <button (click)="eliminarProducto(producto.idProducto)"
+                class="btn btn-danger btn-sm">Eliminar</button>
+            </td>
+          </tr>
+        }
+      }
+    </tbody>
+  </table>
+</div>
